@@ -520,9 +520,7 @@ public class LWC {
 
             // check that they aren't an admin and if they are, they need to be
             // the owner of the protection or have access through /cmodify
-            if (protection.isRealOwner(player)
-                    || protection.getAccess(player.getUniqueId().toString(),
-                            Permission.Type.PLAYER) != Permission.Access.NONE) {
+            if (canAccessProtectionWithoutModOrAdminOverride(player, protection)) {
                 if (Math.abs(protection.getLastAccessed() - timestamp) > 5) {
                     protection.setLastAccessed(timestamp);
                     protection.saveLastAccessed();
@@ -614,6 +612,18 @@ public class LWC {
         }
 
         if (isMod(player)) {
+            return true;
+        }
+
+        return canAccessProtectionWithoutModOrAdminOverride(player,protection);
+    }
+    
+
+    /**
+     * Check if a player has the ability to access a protection (ignoring admin/mod overrides)
+     */
+    public boolean canAccessProtectionWithoutModOrAdminOverride(Player player, Protection protection) {
+        if (protection == null || player == null) {
             return true;
         }
 
