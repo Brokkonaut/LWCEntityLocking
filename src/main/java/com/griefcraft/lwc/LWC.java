@@ -642,7 +642,7 @@ public class LWC {
                 }
                 // fallthrough intended!
             case PRIVATE:
-                if (protection.isOwner(player)) {
+                if (protection.isRealOwner(player)) {
                     return true;
                 }
 
