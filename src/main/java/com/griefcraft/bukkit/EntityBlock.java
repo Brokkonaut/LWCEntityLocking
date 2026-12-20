@@ -1,6 +1,5 @@
 package com.griefcraft.bukkit;
 
-import com.destroystokyo.paper.block.BlockSoundGroup;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -375,13 +374,6 @@ public class EntityBlock implements Block {
 
     @Override
     public void randomTick() {
-    }
-
-    @SuppressWarnings("removal")
-    @Override
-    @Deprecated
-    public BlockSoundGroup getSoundGroup() {
-        return null;
     }
 
     @Override
